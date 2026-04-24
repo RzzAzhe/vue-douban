@@ -53,28 +53,28 @@
                         id: 0,
                         title: '豆瓣电影年度榜单',
                         description: '2024年度最佳电影推荐，不容错过的精彩佳作',
-                        image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2561716440.jpg',
+                        image: '/static/preview/movie.png',
                         route: '/movie'
                     },
                     {
                         id: 1,
                         title: '读书改变人生',
                         description: '精选十本必读书籍，开启你的阅读之旅',
-                        image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1910907697.jpg',
+                        image: '/static/preview/book.png',
                         route: '/book'
                     },
                     {
                         id: 2,
                         title: '音乐新发现',
                         description: '本周热门新歌推荐，发现更多好音乐',
-                        image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p480747492.jpg',
+                        image: '/static/preview/music.png',
                         route: '/music'
                     },
                     {
                         id: 3,
                         title: '周末去哪儿',
                         description: '同城热门活动推荐，让你的周末更精彩',
-                        image: 'https://img1.doubanio.com/img/files/file-1521629708.jpg',
+                        image: '/static/preview/index.png',
                         route: '/movie'
                     }
                 ],
@@ -85,7 +85,7 @@
                         content: '不满毒评怒折手卡，惊天头围首度公开，带你走进不一样的娱乐圈',
                         name: '毛毛虫',
                         source: '逸闻趣事',
-                        image: 'https://img1.doubanio.com/img/files/file-1521629708.jpg',
+                        image: '/static/preview/movieSignle.png',
                         route: '/movie'
                     },
                     {
@@ -94,7 +94,7 @@
                         content: '从肖申克的救赎到阿甘正传，盘点那些触动心灵的电影佳作',
                         name: '电影迷',
                         source: '电影推荐',
-                        image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p480747492.jpg',
+                        image: '/static/preview/movieMore.png',
                         route: '/movie'
                     },
                     {
@@ -103,7 +103,7 @@
                         content: '从百年孤独到活着，这些书籍为何能够影响一代又一代人',
                         name: '书虫',
                         source: '读书心得',
-                        image: 'https://img3.doubanio.com/view/subject/s/public/s1079545.jpg',
+                        image: '/static/preview/bookSignle.png',
                         route: '/book'
                     },
                     {
@@ -112,7 +112,7 @@
                         content: '从周杰伦到陈奕迅，华语乐坛的黄金时代回忆录',
                         name: '音乐发烧友',
                         source: '音乐评论',
-                        image: 'https://img3.doubanio.com/view/subject/s/public/s2949135.jpg',
+                        image: '/static/preview/musicSignle.png',
                         route: '/music'
                     },
                     {
@@ -121,7 +121,7 @@
                         content: '精选本周末最值得参加的展览、演出和户外活动',
                         name: '城市探索者',
                         source: '同城活动',
-                        image: 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2561716440.jpg',
+                        image: '/static/preview/index.png',
                         route: '/movie'
                     },
                     {
@@ -130,7 +130,7 @@
                         content: '从读书小组到电影讨论组，发现属于你的精神角落',
                         name: '小组达人',
                         source: '小组推荐',
-                        image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1910907697.jpg',
+                        image: '/static/preview/search.png',
                         route: ''
                     },
                 ] 
@@ -348,7 +348,7 @@
                     height: 87px;
                     margin-left: 25px;
                     float: right;
-                    background: url(https://img1.doubanio.com/img/files/file-1521629708.jpg) center center / cover no-repeat rgb(250, 250, 250);
+                    background: url(/static/preview/movie.png) center center / cover no-repeat rgb(250, 250, 250);
                 }
             }
             .editInfo {
