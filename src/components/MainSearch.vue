@@ -16,7 +16,7 @@
             <ul class="event">
                 <li>注册账号</li>
                 <li>登录豆瓣</li>
-                <li>使用桌面版</li>
+                <li @click="toggleDesktopMode">{{ isDesktopMode ? '使用移动版' : '使用桌面版' }}</li>
                 <li>使用豆瓣App</li>
             </ul>
         </div>
@@ -28,6 +28,7 @@ export default {
     data() {
         return {
             search: '',
+            isDesktopMode: localStorage.getItem('isDesktopMode') === 'true',
             items: [
                 {id: 0, type: '电影', sub: '影院热映', route: 'movie', color: 'rgb(35, 132, 232)'},
                 {id: 1, type: '电视', sub: '正在热播', route: 'movie', color: 'rgb(122, 106, 219)'},
@@ -43,6 +44,9 @@ export default {
                 {id: 11, type: '市集', sub: '购买原创', route: '', color: 'rgb(66, 189, 86)'},
             ],
         }
+    },
+    mounted() {
+        this.applyDesktopMode();
     },
     methods: {
         hide() {
@@ -65,6 +69,25 @@ export default {
                 this.$emit('hide');
             }
             this.search = '';
+        },
+        toggleDesktopMode() {
+            this.isDesktopMode = !this.isDesktopMode;
+            localStorage.setItem('isDesktopMode', this.isDesktopMode);
+            this.applyDesktopMode();
+        },
+        applyDesktopMode() {
+            const appElement = document.getElementById('app');
+            if (appElement) {
+                if (this.isDesktopMode) {
+                    appElement.style.maxWidth = 'none';
+                    appElement.style.width = '100%';
+                    document.documentElement.style.fontSize = '16px';
+                } else {
+                    appElement.style.maxWidth = '540px';
+                    appElement.style.width = '';
+                    document.documentElement.style.fontSize = '10px';
+                }
+            }
         }
     }
 }
