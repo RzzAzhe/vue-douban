@@ -1,7 +1,10 @@
 <template>
     <div id="app">
         <header id="top-bar" v-show="!show">
-            <router-link to='/' class="index"></router-link>
+            <router-link to='/' class="home-btn">
+                <span class="home-icon"></span>
+                <span class="home-text">首页</span>
+            </router-link>
               <div>
                   <router-link to='/movie' class='item'>电影</router-link>
                   <router-link to='/book' class='item'>图书</router-link>
@@ -12,6 +15,9 @@
         </header>
         <main-search v-show="show" @hide='hide'/>
         <router-view class="view" v-show="!show" />
+        <div class="back-to-top" v-show="showBackToTop" @click="backToTop">
+            <span>↑</span>
+        </div>
     </div>
 </template>
 
@@ -21,15 +27,48 @@ import MainSearch from './MainSearch';
 export default {
     data() {
         return {
-          show: false
+          show: false,
+          showBackToTop: false
         }
     }, 
+    mounted() {
+        window.addEventListener('scroll', this.handleScroll);
+        this.applyDesktopMode();
+    },
+    beforeDestroy() {
+        window.removeEventListener('scroll', this.handleScroll);
+    },
     methods: {
         disSearch() {
           this.show = true;
         },
         hide() {
           this.show = false;
+        },
+        handleScroll() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+            this.showBackToTop = scrollTop > 300;
+        },
+        backToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        },
+        applyDesktopMode() {
+            const isDesktopMode = localStorage.getItem('isDesktopMode') === 'true';
+            const appElement = document.getElementById('app');
+            if (appElement) {
+                if (isDesktopMode) {
+                    appElement.style.maxWidth = 'none';
+                    appElement.style.width = '100%';
+                    document.documentElement.style.fontSize = '16px';
+                } else {
+                    appElement.style.maxWidth = '540px';
+                    appElement.style.width = '';
+                    document.documentElement.style.fontSize = '10px';
+                }
+            }
         }
     },
     components: {
@@ -55,11 +94,28 @@ export default {
         position: fixed;
         top: 0;
         z-index: 2;
-        .index {
-            width: 46px;
-            height: 22px;
-            background: url(/static/img/index.png) no-repeat;
-            background-size: contain; 
+        .home-btn {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #42bd56;
+            font-weight: 500;
+            
+            .home-icon {
+                width: 24px;
+                height: 24px;
+                background: url(/static/img/index.png) no-repeat center center;
+                background-size: contain;
+                margin-right: 5px;
+            }
+            
+            .home-text {
+                font-size: 16px;
+            }
+            
+            &:hover {
+                opacity: 0.8;
+            }
         }
         .item {
             font-size: 15px;
@@ -89,6 +145,33 @@ export default {
     }   
     .view {
         overflow: hidden;
+    }
+    .back-to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 40px;
+        height: 40px;
+        background-color: #42bd56;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        
+        span {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        &:hover {
+            background-color: #3aa94c;
+            transform: translateY(-2px);
+        }
     }
 }
 </style>
