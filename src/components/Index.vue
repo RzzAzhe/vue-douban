@@ -131,7 +131,7 @@
                         name: '小组达人',
                         source: '小组推荐',
                         image: 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1910907697.jpg',
-                        route: '/'
+                        route: ''
                     },
                 ] 
             };

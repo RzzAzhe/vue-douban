@@ -77,15 +77,22 @@ export default {
         },
         applyDesktopMode() {
             const appElement = document.getElementById('app');
+            const topBarElement = document.getElementById('top-bar');
             if (appElement) {
                 if (this.isDesktopMode) {
                     appElement.style.maxWidth = 'none';
                     appElement.style.width = '100%';
                     document.documentElement.style.fontSize = '16px';
+                    if (topBarElement) {
+                        topBarElement.style.maxWidth = 'none';
+                    }
                 } else {
                     appElement.style.maxWidth = '540px';
                     appElement.style.width = '';
                     document.documentElement.style.fontSize = '10px';
+                    if (topBarElement) {
+                        topBarElement.style.maxWidth = '540px';
+                    }
                 }
             }
         }
